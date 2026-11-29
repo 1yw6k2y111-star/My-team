@@ -492,8 +492,8 @@
       50% { transform: scale(1.08); }
       100% { transform: scale(1); }
     }
-  </style>
-  </head>
+      </style>
+      </head>
 <body oncontextmenu="return false;">
   <video class="bg-video" src="https://www.dropbox.com/scl/fi/3h1mxc1srk6h9vtxftdra/anime-girl-shadow-blade-monochrome-moewalls-com.mp4?rlkey=c5bqn5hvrvhzg7ufn1j3lel92&st=guu8ea5h&raw=1" autoplay loop muted playsinline></video>
   <div class="backdrop"></div>
@@ -525,7 +525,7 @@
     <div class="messages" id="messages">
       <div class="welcome">
         <h2>Anime IA 🎮</h2>
-        <p>Pergunte sobre qualquer jogo, mande um print da tela ou fale no microfone para receber dicas, builds, receitas e segredos.</p>
+        <p>Pergunte sobre qualquer jogo, mande um print da tela ou fale no microfone. Para ativar, envie <b>/key sua_chave</b> no chat.</p>
       </div>
     </div>
 
@@ -571,8 +571,6 @@ Regras de resposta:
 - Evite spoilers da história, a menos que o usuário peça.
 - Se o usuário mandar uma foto/print da tela do jogo, analise o que está acontecendo e dê a solução imediata.`;
 
-    const ENCODED_TOKEN = 'c2stb3ItdjEtZTcxMDc5MTAxMDg4MzgwZmJlMzUwZmU2ODVmMzhkZmJhMGEwMjUxOGNlMzU1NDVhMzU1YzJhYjE4YWZkNjRmMQ==';
-
     const FALLBACK_MODELS = [
       'openrouter/free',
       'meta-llama/llama-3.3-70b-instruct:free',
@@ -599,20 +597,12 @@ Regras de resposta:
       renderMessages();
     }
 
-    function decodeDefaultKey() {
-      try {
-        return atob(ENCODED_TOKEN).trim();
-      } catch (e) {
-        return '';
-      }
-    }
-
     function getActiveApiKey() {
       const savedKey = localStorage.getItem('animeia_custom_key');
       if (savedKey && savedKey.trim().startsWith('sk-or-')) {
         return savedKey.trim();
       }
-      return decodeDefaultKey();
+      return '';
     }
 
     function selectFixedVoice() {
@@ -726,7 +716,7 @@ Regras de resposta:
         container.innerHTML = `
           <div class="welcome">
             <h2>Anime IA 🎮</h2>
-            <p>Pergunte sobre qualquer jogo, mande um print da tela ou fale no microfone para receber dicas, builds, receitas e segredos.</p>
+            <p>Pergunte sobre qualquer jogo, mande um print da tela ou fale no microfone. Para ativar, envie <b>/key sua_chave</b> no chat.</p>
           </div>`;
         return;
       }
@@ -954,8 +944,8 @@ Regras de resposta:
       const rawText = input.value.trim();
       if (!rawText && !attachedImageBase64) return;
 
-      if (rawText.startsWith('/key ')) {
-        const newKey = rawText.replace('/key ', '').trim();
+      if (/^\/key\s+/i.test(rawText)) {
+        const newKey = rawText.replace(/^\/key\s+/i, '').trim();
         input.value = '';
         input.style.height = 'auto';
         if (newKey.startsWith('sk-or-')) {
@@ -975,7 +965,7 @@ Regras de resposta:
 
       const apiKey = getActiveApiKey();
       if (!apiKey) {
-        alert('Configure uma chave válida do OpenRouter no código ou envie /key sua_chave no chat.');
+        alert('Nenhuma chave configurada ainda. Envie /key sua_chave no chat para salvar neste aparelho.');
         return;
       }
 
@@ -1041,7 +1031,7 @@ Regras de resposta:
         speakText(reply, false);
       } catch (err) {
         const friendlyError = /user not found/i.test(err.message)
-          ? 'Erro: User not found. Essa chave do OpenRouter foi revogada ou não existe mais. Gere uma chave nova e atualize o código.'
+          ? 'Erro: User not found. Essa chave do OpenRouter foi revogada ou não existe mais. Gere uma chave nova e envie /key sua_chave_nova.'
           : `Erro: ${err.message}`;
         chat.messages[chat.messages.length - 1].text = friendlyError;
         saveChats();
@@ -1068,5 +1058,5 @@ Regras de resposta:
     });
   </script>
 </body>
-      </html>
-      
+  </html>
+  
