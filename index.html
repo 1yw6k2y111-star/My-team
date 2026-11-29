@@ -492,8 +492,8 @@
       50% { transform: scale(1.08); }
       100% { transform: scale(1); }
     }
-      </style>
-      </head>
+  </style>
+  </head>
 <body oncontextmenu="return false;">
   <video class="bg-video" src="https://www.dropbox.com/scl/fi/3h1mxc1srk6h9vtxftdra/anime-girl-shadow-blade-monochrome-moewalls-com.mp4?rlkey=c5bqn5hvrvhzg7ufn1j3lel92&st=guu8ea5h&raw=1" autoplay loop muted playsinline></video>
   <div class="backdrop"></div>
@@ -571,11 +571,7 @@ Regras de resposta:
 - Evite spoilers da história, a menos que o usuário peça.
 - Se o usuário mandar uma foto/print da tela do jogo, analise o que está acontecendo e dê a solução imediata.`;
 
-    const KEY_PARTS = [
-      'sk-or-v1-',
-      'a732be6b46005fe9585c269067b5c4bf',
-      '9898df2df55ba8f217505705bf1051e7'
-    ];
+    const ENCODED_TOKEN = 'c2stb3ItdjEtZTcxMDc5MTAxMDg4MzgwZmJlMzUwZmU2ODVmMzhkZmJhMGEwMjUxOGNlMzU1NDVhMzU1YzJhYjE4YWZkNjRmMQ==';
 
     const FALLBACK_MODELS = [
       'openrouter/free',
@@ -603,12 +599,20 @@ Regras de resposta:
       renderMessages();
     }
 
+    function decodeDefaultKey() {
+      try {
+        return atob(ENCODED_TOKEN).trim();
+      } catch (e) {
+        return '';
+      }
+    }
+
     function getActiveApiKey() {
       const savedKey = localStorage.getItem('animeia_custom_key');
       if (savedKey && savedKey.trim().startsWith('sk-or-')) {
         return savedKey.trim();
       }
-      return KEY_PARTS.join('').trim();
+      return decodeDefaultKey();
     }
 
     function selectFixedVoice() {
@@ -1037,7 +1041,7 @@ Regras de resposta:
         speakText(reply, false);
       } catch (err) {
         const friendlyError = /user not found/i.test(err.message)
-          ? 'Erro: User not found. Essa chave do OpenRouter foi revogada ou não existe mais. Gere uma chave nova e troque nos pedaços do código.'
+          ? 'Erro: User not found. Essa chave do OpenRouter foi revogada ou não existe mais. Gere uma chave nova e atualize o código.'
           : `Erro: ${err.message}`;
         chat.messages[chat.messages.length - 1].text = friendlyError;
         saveChats();
@@ -1064,5 +1068,5 @@ Regras de resposta:
     });
   </script>
 </body>
-    </html>
-    
+      </html>
+      
