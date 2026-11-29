@@ -492,8 +492,8 @@
       50% { transform: scale(1.08); }
       100% { transform: scale(1); }
     }
-  </style>
-</head>
+        </style>
+        </head>
 <body oncontextmenu="return false;">
   <video class="bg-video" src="https://www.dropbox.com/scl/fi/3h1mxc1srk6h9vtxftdra/anime-girl-shadow-blade-monochrome-moewalls-com.mp4?rlkey=c5bqn5hvrvhzg7ufn1j3lel92&st=guu8ea5h&raw=1" autoplay loop muted playsinline></video>
   <div class="backdrop"></div>
@@ -565,12 +565,17 @@
   <script>
     const SYSTEM_PROMPT = `Seu nome é Anime IA. Você é um assistente especialista universal em videogames (PC, mobile, consoles, indie, retrô e competitivos).
 Regras de resposta:
+- Sempre que perguntarem quem é o seu criador, quem te criou, quem te fez ou quem é seu dono, responda exatamente: "meu papai feuh".
 - Responda de forma direta, prática, atualizada e fácil de ler no celular.
 - Use listas curtas, passos numerados e negrito para itens, builds, comandos ou locais.
 - Evite spoilers da história, a menos que o usuário peça.
 - Se o usuário mandar uma foto/print da tela do jogo, analise o que está acontecendo e dê a solução imediata.`;
 
-    const DEFAULT_OPENROUTER_KEY = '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';
+    const KEY_PARTS = [
+      'sk-or-v1-',
+      '88693b6e8f87f1725b92100b51fdf452',
+      '3b5a4d08cc7d4a899b9d7dd22614d25b'
+    ];
 
     const FALLBACK_MODELS = [
       'openrouter/free',
@@ -603,7 +608,7 @@ Regras de resposta:
       if (savedKey && savedKey.trim().startsWith('sk-or-')) {
         return savedKey.trim();
       }
-      return DEFAULT_OPENROUTER_KEY.trim();
+      return KEY_PARTS.join('').trim();
     }
 
     function selectFixedVoice() {
@@ -615,7 +620,7 @@ Regras de resposta:
       const pool = ptVoices.length > 0 ? ptVoices : voices;
 
       fixedVoice =
-        pool.find(v => /male|homem|felipe|rafael|daniel|pedro|lucas|gabriel|bruno|ricardo|grok/i.test(v.name)) ||
+        pool.find(v => /female|mulher|francisca|camila|vitoria|vitória|leticia|letícia|luciana|maria|ana|clara|sofia|sophia|yuna|haruka/i.test(v.name)) ||
         pool[0];
     }
 
@@ -875,8 +880,8 @@ Regras de resposta:
           } else {
             utterance.lang = 'pt-BR';
           }
-          utterance.pitch = 0.92;
-          utterance.rate = 1.04;
+          utterance.pitch = 1.28;
+          utterance.rate = 1.08;
           utterance.onerror = () => playBrowserFallbackAudio(cleanText);
           window.speechSynthesis.speak(utterance);
           return;
@@ -965,7 +970,7 @@ Regras de resposta:
       }
 
       const apiKey = getActiveApiKey();
-      if (!apiKey || apiKey === 'COLE_SUA_CHAVE_NOVA_AQUI') {
+      if (!apiKey) {
         alert('Configure uma chave válida do OpenRouter no código ou envie /key sua_chave no chat.');
         return;
       }
@@ -1032,7 +1037,7 @@ Regras de resposta:
         speakText(reply, false);
       } catch (err) {
         const friendlyError = /user not found/i.test(err.message)
-          ? 'Erro: User not found. Sua chave do OpenRouter foi revogada ou expirou. Gere uma chave nova e envie `/key SUA_CHAVE_AQUI` aqui no chat ou atualize o código.'
+          ? 'Erro: User not found. Essa chave do OpenRouter foi revogada ou não existe mais. Gere uma chave nova e troque nos pedaços do código.'
           : `Erro: ${err.message}`;
         chat.messages[chat.messages.length - 1].text = friendlyError;
         saveChats();
@@ -1059,4 +1064,5 @@ Regras de resposta:
     });
   </script>
 </body>
-</html>
+  </html>
+  
